@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CICS Integrity System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+        <img src="cics.png" alt="CICS Logo" class="logo">
+        <h1>CICS INTEGRITY SYSTEM</h1>
+    
+
+    <main>
+        <div class="flow-section">
+            <h2>Upload</h2>
+            <input type="file" id="upload-file" accept="*/*" style="display: none;">
+            <button onclick="handleUploadPreview()">Choose File</button>
+            
+            <div class="metadata-preview" id="upload-metadata" style="display: none;">
+                <table>
+                    <tr><td>File Type:</td><td id="upload-type">-</td></tr>
+                    <tr><td>File Size:</td><td id="upload-size">-</td></tr>
+                    <tr><td>Hash (SHA-256):</td><td id="upload-hash">-</td></tr>
+                    <tr><td>CID:</td><td id="upload-cid">-</td></tr>
+                    <tr><td>Time:</td><td id="upload-time">-</td></tr>
+                </table>
+            </div>
+            
+            <button id="upload-submit" onclick="handleUpload()" disabled>Upload</button>
+            <div id="upload-result"></div>
+        </div>
+
+        <div class="flow-section">
+            <h2>Verify</h2>
+            <input type="file" id="verify-file" accept="*/*" style="display: none;">
+            <button onclick="handleVerifyPreview()">Choose File</button>
+            
+            <div class="metadata-preview">
+                <table>
+                    <tr><td>Computed Hash:</td><td id="verify-hash">-</td></tr>
+                    <tr><td>Reference CID:</td><td><input type="text" id="reference-cid" placeholder="Enter CID"></td></tr>
+                </table>
+            </div>
+            
+            <button id="verify-submit" onclick="handleVerify()" disabled>Verify</button>
+            
+            <div id="verify-result">
+                <div id="result-icon"></div>
+                <div id="result-text">-</div>
+            </div>
+        </div>
+    </main>
+
+    <div class="flow-section">
+        <h2>History</h2>
+        <table id="history-table">
+            <thead>
+                <tr>
+                    <th>File Name</th>
+                    <th>File Type</th>
+                    <th>Size</th>
+                    <th>Hash (SHA-256)</th>
+                    <th>CID</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body> 
+</html>
